@@ -868,11 +868,11 @@ msgstr "Medien Funktionen"
 msgid ""
 "Subtitle Functions\n"
 "\n"
-"Please take note that switching the subtitles here will take only effect if you enable transcoding!"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
 msgstr ""
-"Sbutitle Funktionen\n"
+"Untertitel Funktionen\n"
 "\n"
-"Bitte beachten Sie, dass die Änderung nur aktiv wird wenn als Abspielmodus transkodieren verwenden!"
+"Bitte beachten Sie, dass die Änderung nur aktiv wird, wenn als Abspielmodus Direct Local oder Transcoded verwendet wird!"
 
 #: /hdd/workspaces/DreamPlex/src/DP_View.py:2106
 msgid ""
@@ -1305,7 +1305,7 @@ msgid " > State"
 msgstr "> Status"
 
 #: /hdd/workspaces/DreamPlex/src/DP_Server.py:387
-msgid "Toggle state to on/off to show this server in lost or not."
+msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Server in Liste anzeigen?"
 
 #: /hdd/workspaces/DreamPlex/src/DP_Server.py:388
@@ -1506,3 +1506,11 @@ msgstr "plex.tv  Localtoken:"
 
 #~ msgid "download_url: "
 #~ msgstr "download_url:"
+
+#: src/DP_View.py (heading of the subtitle dialog)
+msgid "Subtitles"
+msgstr "Untertitel"
+
+#: src/DP_View.py (heading of the audio dialog)
+msgid "Audio tracks"
+msgstr "Tonspuren"

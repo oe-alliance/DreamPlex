@@ -28,6 +28,7 @@ from Components.Label import MultiColorLabel
 from skin import parseColor
 from .__common__ import printl2 as printl
 from .DPH_Singleton import Singleton
+from .__init__ import _  # _ is translation
 
 
 class DPH_HorizontalMenu(object):

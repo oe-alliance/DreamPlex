@@ -765,7 +765,7 @@ class BackgroundMediaSyncer(Thread):
 			from PIL import Image
 		except Exception as e:
 			printl("Error: " + str(e), self, "D")
-			self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s" % e)))
+			self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s") % e))
 			self.messagePump.send(0)
 			return
 
@@ -883,7 +883,7 @@ class BackgroundMediaSyncer(Thread):
 
 				except Exception as e:
 					printl("Error: " + str(e), self, "D")
-					self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s" % e)))
+					self.messages.push((THREAD_WORKING, _("Error!\nError-message:%s") % e))
 					self.messagePump.send(0)
 		else:
 			msg_text = _("\n\nNo Files found. Nothing to do!")
@@ -996,6 +996,10 @@ class BackgroundMediaSyncer(Thread):
 		self.albumCount = 0
 
 		try:
+			if not self.sectionList:
+				# nothing was read, so nothing is done: say why, not "We did it"
+				raise Exception(self.plexInstance.getLastErrorMessage())
+
 			msg_text = _("\n\nFetching complete library data. This could take a while ...")
 			self.messages.push((THREAD_WORKING, msg_text))
 			self.messagePump.send(0)
@@ -1020,7 +1024,7 @@ class BackgroundMediaSyncer(Thread):
 				self.messages.push((THREAD_FINISHED, _("We did it :-)")))
 
 		except Exception as e:
-			self.messages.push((THREAD_FINISHED, _("Error!\nError-message:%s\nPress Exit to close." % e)))
+			self.messages.push((THREAD_FINISHED, _("Error!\nError-message:%s\nPress Exit to close.") % e))
 		finally:
 			self.messagePump.send(0)
 
@@ -1143,7 +1147,7 @@ class BackgroundMediaSyncer(Thread):
 			msg_text = "\n" + str(myType) + " with ratingKey: " + str(media[1]["ratingKey"])
 			self.messages.push((THREAD_WORKING, msg_text))
 			self.messagePump.send(0)
-			msg_text = _("title: " + encodeThat(media[1]["title"]))
+			msg_text = _("title: %s") % encodeThat(media[1]["title"])
 			self.messages.push((THREAD_WORKING, msg_text))
 			self.messagePump.send(0)
 
@@ -1162,7 +1166,7 @@ class BackgroundMediaSyncer(Thread):
 
 				# check if backdrop exists
 				if fileExists(location):
-					msg_text = _("found backdrop - size(" + str(t_width) + "x" + str(t_height) + ")")
+					msg_text = _("found backdrop - size(%sx%s)") % (t_width, t_height)
 					self.messages.push((THREAD_WORKING, msg_text))
 					self.messagePump.send(0)
 					continue
@@ -1188,7 +1192,7 @@ class BackgroundMediaSyncer(Thread):
 
 				# check if poster exists
 				if fileExists(location):
-					msg_text = _("found poster - size(" + str(t_width) + "x" + str(t_height) + ")")
+					msg_text = _("found poster - size(%sx%s)") % (t_width, t_height)
 					self.messages.push((THREAD_WORKING, msg_text))
 					self.messagePump.send(0)
 					continue
@@ -1283,7 +1287,10 @@ class BackgroundMediaSyncer(Thread):
 
 		if connectionType == "2" or localAuth:
 			authHeader = self.plexInstance.get_hTokenForServer(server)
-			self.urllibInstance.addheader("X-Plex-Token", authHeader["X-Plex-Token"])
+			# None whenever the token is not cached; indexing it raised here,
+			# before downloadMedia()'s own try, and took the syncer thread down
+			if authHeader:
+				self.urllibInstance.addheader("X-Plex-Token", authHeader["X-Plex-Token"])
 
 		printl("", self, "C")
 

@@ -37,16 +37,18 @@ msgstr "DreamPlex"
 
 #: e:\Development\GitHub\DreamPlex\src/DP_MainMenu.py:147
 msgid ""
-"Plexserver seems to be offline. Start with Wake on Lan settings? \n"
+"Plexserver seems to be offline. Start with Wake on Lan settings?\n"
 "\n"
-"Please note: \n"
-"If you press yes the spinner will run for "
+"Please note:\n"
+"If you press yes it will wait %s seconds for the server to start up, "
+"according to your settings."
 msgstr ""
 "Plexserver je asi v režimu offline. Začít s probuzením po síti (Wake on "
-"Lan)? \n"
+"Lan)?\n"
 "\n"
-"Vezměte prosím na vědomí: \n"
-"Stisknete-li ano, načítání poběží až po "
+"Vezměte prosím na vědomí:\n"
+"Stisknete-li ano, počká se %s sekund na spuštění serveru, podle vašeho "
+"nastavení."
 
 #: e:\Development\GitHub\DreamPlex\src/DP_MainMenu.py:157
 msgid ""
@@ -443,7 +445,7 @@ msgid " > State"
 msgstr " > Stav"
 
 #: e:\Development\GitHub\DreamPlex\src/DP_Settings.py:552
-msgid "Toggle state to on/off to show this server in lost or not."
+msgid "Toggle state to on/off to show this server in the list or not."
 msgstr "Přepnout stav zapnout / vypnout, zda se server ztratil nebo ne."
 
 #: e:\Development\GitHub\DreamPlex\src/DP_Settings.py:553
@@ -903,12 +905,24 @@ msgid "Media Functions"
 msgstr "Nastavení pro média"
 
 #: e:\Development\GitHub\DreamPlex\src/DP_View.py:1766
-msgid "Subtitle Functions"
-msgstr "Nastavení pro titulky"
+msgid ""
+"Subtitle Functions\n"
+"\n"
+"Please take note that switching the subtitles here will take only effect if you use direct local or transcoding!"
+msgstr ""
+"Nastavení pro titulky\n"
+"\n"
+"Upozornění: změna titulků se zde projeví pouze v režimu Přímé přehrávání (Direct Local) nebo Transkodování (Transcoded)!"
 
 #: e:\Development\GitHub\DreamPlex\src/DP_View.py:1805
-msgid "Audio Functions"
-msgstr "Nastavení pro audio"
+msgid ""
+"Audio Functions\n"
+"\n"
+"Please take note that switching the language here will take only effect if you enable transcoding!"
+msgstr ""
+"Nastavení pro audio\n"
+"\n"
+"Upozornění: změna jazyka se zde projeví pouze v režimu Transkodování (Transcoded)!"
 
 #: e:\Development\GitHub\DreamPlex\src/DP_View.py:1848
 msgid "Are you sure?"
@@ -1057,3 +1071,11 @@ msgstr "1920x1080, 20mbps"
 #: e:\Development\GitHub\DreamPlex\src/__init__.py:294
 msgid "TV Shows"
 msgstr "TV Seriály"
+
+#: src/DP_View.py (heading of the subtitle dialog)
+msgid "Subtitles"
+msgstr "Titulky"
+
+#: src/DP_View.py (heading of the audio dialog)
+msgid "Audio tracks"
+msgstr "Zvukové stopy"
